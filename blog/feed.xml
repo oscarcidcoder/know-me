@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Oscar Cid — Blog</title>
+    <link>https://oscarcidcoder.github.io/know-me/blog/</link>
+    <atom:link href="https://oscarcidcoder.github.io/know-me/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Articles on mobile architecture, hardware, AI in the SDLC and what I learn building product.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 28 Nov 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>AI-assisted development: my 2026 SDLC</title>
+      <link>https://oscarcidcoder.github.io/know-me/blog/ai-assisted-development/</link>
+      <guid isPermaLink="true">https://oscarcidcoder.github.io/know-me/blog/ai-assisted-development/</guid>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+      <description>How I use agents and AI assistants without losing control: where they help, where they get in the way, and what I always review by hand.</description>
+      <category>ai</category>
+      <category>productivity</category>
+      <category>quality</category>
+    </item>
+    <item>
+      <title>Hexagonal architecture in Flutter with BLoC</title>
+      <link>https://oscarcidcoder.github.io/know-me/blog/hexagonal-flutter-bloc/</link>
+      <guid isPermaLink="true">https://oscarcidcoder.github.io/know-me/blog/hexagonal-flutter-bloc/</guid>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 GMT</pubDate>
+      <description>How I separate domain, use cases and infrastructure in a Flutter point-of-sale app without fighting the framework.</description>
+      <category>flutter</category>
+      <category>architecture</category>
+      <category>bloc</category>
+    </item>
+  </channel>
+</rss>

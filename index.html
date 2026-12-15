@@ -23,307 +23,8 @@
     document.documentElement.dataset.theme = saved || 'dark';
   })();
 </script>
-<style>
-  :root {
-    --bg: #ffffff;
-    --bg-soft: #f4f8fa;
-    --surface: #ffffff;
-    --ink: #0b2239;
-    --ink-2: #33485a;
-    --ink-3: #6b8091;
-    --line: #e2ebf0;
-    --line-2: #cfdde5;
-    --accent: #0e7c86;
-    --accent-ink: #0b5f68;
-    --accent-soft: #e8f5f6;
-    --shadow: 0 1px 2px rgba(11,34,57,.05), 0 12px 32px -18px rgba(11,34,57,.35);
-    --radius: 16px;
-    --maxw: 1080px;
-    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
-  }
-  [data-theme="dark"] {
-    --bg: #081520;
-    --bg-soft: #0c1e2b;
-    --surface: #0c1e2b;
-    --ink: #e9f3f7;
-    --ink-2: #c2d4dd;
-    --ink-3: #90a8b6;
-    --line: #1b3242;
-    --line-2: #264355;
-    --accent: #46c8d2;
-    --accent-ink: #8ee6ed;
-    --accent-soft: #0f2f3a;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -24px rgba(0,0,0,.9);
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink-2);
-    font-family: var(--font); font-size: 16.5px; line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color .3s ease, color .3s ease;
-  }
-  h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; margin: 0; letter-spacing: -.02em; }
-  a { color: var(--accent-ink); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  img, svg { display: block; max-width: 100%; }
-  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-  .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 16px; top: 16px; z-index: 99; background: var(--surface); padding: 10px 16px;
-                border-radius: 10px; box-shadow: var(--shadow); }
-
-  /* ---------- nav ---------- */
-  .nav {
-    position: sticky; top: 0; z-index: 50;
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: saturate(180%) blur(14px);
-    border-bottom: 1px solid transparent; transition: border-color .2s, background-color .3s;
-  }
-  .nav.scrolled { border-bottom-color: var(--line); }
-  .nav-in { display: flex; align-items: center; gap: 20px; height: 66px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink);
-           letter-spacing: -.02em; text-decoration: none; }
-  .brand:hover { text-decoration: none; }
-  .brand-mark {
-    width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
-    background: linear-gradient(140deg, var(--accent), #0b4f6c); color: #fff;
-    font-size: 13px; font-weight: 800; letter-spacing: .02em;
-  }
-  .brand small { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3);
-                 letter-spacing: .04em; text-transform: uppercase; }
-  .nav-links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a {
-    padding: 8px 12px; border-radius: 9px; font-size: 14px; font-weight: 600;
-    color: var(--ink-2); white-space: nowrap; text-decoration: none;
-  }
-  .nav-links a:hover { background: var(--bg-soft); color: var(--ink); text-decoration: none; }
-  .icon-btn {
-    flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--ink-2); cursor: pointer;
-    display: grid; place-items: center; transition: border-color .2s, color .2s, transform .2s;
-  }
-  .icon-btn:hover { color: var(--accent); border-color: var(--line-2); transform: translateY(-1px); }
-  .icon-btn svg { width: 18px; height: 18px; }
-  [data-theme="light"] .i-moon, [data-theme="dark"] .i-sun { display: none; }
-
-  /* lang switch */
-  .lang-switch { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
-                 background: var(--bg-soft); border: 1px solid var(--line); font-size: 12.5px;
-                 font-weight: 600; color: var(--ink-2); cursor: pointer; white-space: nowrap;
-                 transition: background-color .2s, border-color .2s, color .2s; }
-  .lang-switch:hover { background: var(--surface); border-color: var(--line-2); color: var(--ink); }
-  .lang-switch:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; }
-  .lang-switch svg { width: 16px; height: 16px; flex: none; }
-
-  /* ---------- hero ---------- */
-  .hero { position: relative; overflow: hidden; padding: 76px 0 64px; }
-  .hero::before, .hero::after {
-    content: ""; position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5;
-    pointer-events: none; z-index: 0;
-  }
-  .hero::before { width: 520px; height: 520px; right: -140px; top: -220px;
-                  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 42%, transparent), transparent 68%); }
-  .hero::after { width: 420px; height: 420px; left: -180px; bottom: -260px;
-                 background: radial-gradient(circle, color-mix(in srgb, #2b6cb0 34%, transparent), transparent 70%); }
-  .hero-in { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr;
-             gap: 56px; align-items: center; }
-
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px 6px 11px;
-    border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface);
-    font-size: 12.5px; font-weight: 600; color: var(--ink-2); letter-spacing: .01em;
-  }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; flex: none;
-         box-shadow: 0 0 0 3px color-mix(in srgb, #16a34a 22%, transparent); }
-  h1.name { font-size: clamp(2.6rem, 6.4vw, 4.1rem); font-weight: 800; margin: 18px 0 10px; letter-spacing: -.035em; }
-  .role { font-size: clamp(.82rem, 1.6vw, .95rem); font-weight: 700; letter-spacing: .17em;
-          text-transform: uppercase; color: var(--accent-ink); }
-  .lede { font-size: 1.06rem; margin: 18px 0 0; max-width: 46ch; color: var(--ink-2); }
-  .lede b { color: var(--ink); font-weight: 650; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 11px;
-    font-size: 14.5px; font-weight: 650; border: 1px solid transparent; cursor: pointer;
-    text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background-color .18s, color .18s;
-  }
-  .btn:hover { text-decoration: none; transform: translateY(-2px); }
-  .btn svg { width: 17px; height: 17px; }
-  .btn-primary { background: linear-gradient(140deg, var(--accent), #0b5f7d); color: #fff;
-                 box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--accent) 80%, transparent); }
-  .btn-ghost { background: var(--surface); border-color: var(--line-2); color: var(--ink); }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent-ink); }
-
-  .stats { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 34px; padding-top: 24px;
-           border-top: 1px solid var(--line); }
-  .stat b { display: block; font-size: 1.5rem; font-weight: 800; color: var(--ink); letter-spacing: -.03em; }
-  .stat span { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
-
-  /* hero card */
-  .card-now {
-    position: relative; background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; overflow: hidden;
-  }
-  .card-now::before {
-    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
-    background: linear-gradient(90deg, var(--accent), #2b6cb0 60%, transparent);
-  }
-  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px;
-               font-size: 11.5px; font-weight: 700; letter-spacing: .12em;
-               text-transform: uppercase; color: var(--ink-3); }
-  .card-head code { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0; text-transform: none;
-                    color: var(--accent-ink); background: var(--accent-soft);
-                    padding: 3px 8px; border-radius: 6px; }
-  .card-now h3 { font-size: 1.12rem; margin: 14px 0 4px; }
-  .card-now p { margin: 0; font-size: 14px; color: var(--ink-3); }
-  .card-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 9px; }
-  .card-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
-  .card-list svg { flex: none; width: 15px; height: 15px; margin-top: 4px; color: var(--accent); }
-
-  /* ---------- sections ---------- */
-  section { padding: 64px 0; }
-  section + section { border-top: 1px solid var(--line); }
-  .sec-head { max-width: 62ch; margin-bottom: 34px; }
-  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-             color: var(--accent-ink); }
-  .sec-head h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); margin: 10px 0 0; font-weight: 750; }
-  .sec-head p { margin: 12px 0 0; color: var(--ink-2); }
-
-  .about { display: grid; grid-template-columns: 1.35fr .65fr; gap: 48px; align-items: start; }
-  .about p { margin: 0 0 14px; }
-  .about p:last-child { margin-bottom: 0; }
-  .about b { color: var(--ink); font-weight: 650; }
-  .facts { display: grid; gap: 10px; }
-  .fact { display: flex; gap: 12px; align-items: flex-start; background: var(--bg-soft);
-          border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
-  .fact svg { flex: none; width: 17px; height: 17px; margin-top: 3px; color: var(--accent); }
-  .fact div { font-size: 13.5px; line-height: 1.45; }
-  .fact b { display: block; color: var(--ink); font-size: 13.5px; font-weight: 650; }
-
-  /* timeline */
-  .jobs { display: grid; gap: 16px; }
-  .job {
-    position: relative; background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 22px 24px 20px 26px; box-shadow: var(--shadow);
-    overflow: hidden; transition: transform .25s ease, border-color .25s ease;
-  }
-  .job::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-    background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 15%, transparent));
-    opacity: .55;
-  }
-  .job:hover { transform: translateY(-3px); border-color: var(--line-2); }
-  .job:hover::before { opacity: 1; }
-  .job-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
-  .job h3 { font-size: 1.16rem; font-weight: 700; }
-  .job h3 span { color: var(--accent-ink); font-weight: 650; }
-  .dates { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--ink-3);
-           background: var(--bg-soft); border: 1px solid var(--line);
-           padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-  .job-meta { font-size: 13px; color: var(--ink-3); margin-top: 5px; font-weight: 500; }
-  .job ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-  .job li { position: relative; padding-left: 20px; font-size: 14.8px; line-height: 1.55; }
-  .job li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 6px; height: 6px;
-                    border-radius: 50%; background: color-mix(in srgb, var(--accent) 65%, transparent); }
-  .job li b { color: var(--ink); font-weight: 650; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; padding-top: 14px;
-          border-top: 1px dashed var(--line); }
-  .tag { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
-         background: var(--bg-soft); border: 1px solid var(--line);
-         padding: 3px 9px; border-radius: 6px; }
-
-  /* stack */
-  .stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .stack-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-                padding: 20px 22px; box-shadow: var(--shadow); }
-  .stack-card h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
-                   font-weight: 700; margin-bottom: 14px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-  .chip { font-size: 13px; font-weight: 550; color: var(--ink-2); background: var(--accent-soft);
-          border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
-          padding: 5px 11px; border-radius: 8px; }
-  .chip.hi { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
-
-  /* education + extras */
-  .grid-3 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
-  .edu { display: grid; gap: 14px; }
-  .edu-item { border-left: 2px solid var(--line-2); padding-left: 16px; }
-  .edu-item b { display: block; color: var(--ink); font-size: 15px; font-weight: 650; }
-  .edu-item span { font-size: 13.5px; color: var(--ink-3); }
-  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-  .list li { display: flex; gap: 10px; font-size: 14.5px; }
-  .list svg { flex: none; width: 16px; height: 16px; margin-top: 4px; color: var(--accent); }
-  .sub-h { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
-           font-weight: 700; margin: 26px 0 12px; }
-  .langs { display: flex; gap: 10px; flex-wrap: wrap; }
-  .lang { border: 1px solid var(--line); background: var(--bg-soft); border-radius: 10px;
-          padding: 9px 14px; font-size: 13.5px; }
-  .lang b { color: var(--ink); }
-
-  /* contact */
-  .contact { padding: 0 0 64px; border-top: none; }
-  .contact-card {
-    position: relative; overflow: hidden; border-radius: 22px; padding: 46px 40px;
-    background: linear-gradient(135deg, #0b2239, #0d3a4a 55%, #0e7c86);
-    color: #d9e8ee; box-shadow: 0 30px 60px -30px rgba(11,34,57,.6);
-  }
-  .contact-card::after {
-    content: ""; position: absolute; width: 420px; height: 420px; right: -120px; top: -180px;
-    border-radius: 50%; background: radial-gradient(circle, rgba(70,200,210,.35), transparent 65%);
-  }
-  .contact-card h2 { color: #fff; font-size: clamp(1.6rem, 3.4vw, 2.1rem); }
-  .contact-card p { position: relative; max-width: 52ch; margin: 12px 0 26px; color: #c5dbe3; }
-  .contact-card .cta-row { position: relative; margin-top: 0; }
-  .contact-card .btn-primary { background: #fff; color: #0b2239;
-    box-shadow: 0 12px 28px -14px rgba(0,0,0,.7); }
-  .contact-card .btn-ghost { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28);
-    color: #fff; }
-  .contact-card .btn-ghost:hover { background: rgba(255,255,255,.16); color: #fff; border-color: #fff; }
-  .contact-links { position: relative; display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px;
-                   padding-top: 22px; border-top: 1px solid rgba(255,255,255,.16); font-size: 14px; }
-  .contact-links a { color: #eaf6f8; display: inline-flex; align-items: center; gap: 8px; font-weight: 550; }
-  .contact-links svg { width: 16px; height: 16px; opacity: .8; }
-  .contact-links a:hover { text-decoration: underline; }
-
-  footer { padding: 26px 0 40px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-3); }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
-
-  /* reveal on scroll */
-  .js .reveal { opacity: 0; transform: translateY(16px); }
-  .js .reveal.in { opacity: 1; transform: none;
-    transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1); }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .js .reveal { opacity: 1; transform: none; }
-    * { animation: none !important; transition: none !important; }
-  }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 900px) {
-    .hero-in, .about, .grid-3 { grid-template-columns: 1fr; gap: 34px; }
-    .hero { padding: 48px 0 44px; }
-    .card-now { order: 2; }
-    .stack { grid-template-columns: 1fr; }
-    section { padding: 48px 0; }
-    .contact-card { padding: 34px 26px; border-radius: 18px; }
-  }
-  @media (max-width: 720px) {
-    .nav-links { order: 3; margin-left: -5px; width: 100%; padding-bottom: 6px; gap: 2px; flex-wrap: wrap; }
-    .nav-links a { padding: 7px 5px; font-size: 12.5px; letter-spacing: -.01em; }
-    .nav-in { height: auto; flex-wrap: wrap; padding-top: 10px; gap: 10px 12px; }
-    .icon-btn { margin-left: auto; }
-    .brand small { display: none; }
-    .lang-switch { margin-left: auto; }
-    html { scroll-padding-top: 108px; }
-    .job { padding: 20px 18px 18px 20px; }
-    .dates { margin-left: 0; }
-    .stats { gap: 14px 22px; }
-    .stat b { font-size: 1.3rem; }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/blog.css">
 </head>
 <body>
 <a class="skip" href="#perfil" data-i18n-skip>Saltar al contenido</a>
@@ -339,6 +40,7 @@
       <a href="#experiencia" data-i18n-nav-experience>Experiencia</a>
       <a href="#stack" data-i18n-nav-stack>Stack</a>
       <a href="#formacion" data-i18n-nav-education>Formación</a>
+      <a href="blog/index.html" data-i18n-nav-blog data-blog-link>Blog</a>
       <a href="#contacto" data-i18n-nav-contact>Contacto</a>
     </div>
     <button class="lang-switch" id="langSwitch" type="button" aria-label="Cambiar a español" aria-pressed="true">
@@ -637,6 +339,64 @@
     </div>
   </section>
 
+  <!-- ---------- BLOG ---------- -->
+  <section id="blog" aria-labelledby="blog-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n-sec-blog>Blog</p>
+        <h2 id="blog-h" data-i18n-blog-title>Notas de un ingeniero móvil</h2>
+        <p data-i18n-blog-subtitle>Artículos sobre arquitectura móvil, hardware, IA en el SDLC y lo que aprendo construyendo producto.</p>
+      </div>
+      <div class="post-grid">
+        <!-- BLOG:LATEST:START -->
+        <a class="post-card" href="blog/es/sunmi-nfc-printer/index.html" data-lang-en data-lang-display="flex">
+          <span class="post-card-meta"><time datetime="2026-12-05">5 Dec 2026</time> · <span>2 min read</span> · <span class="tag">ES</span></span>
+          <h3>NFC y impresora térmica en terminales Sunmi: lecciones aprendidas</h3>
+          <p>Notas de trinchera integrando un módulo NFC y una impresora Bluetooth en una app Flutter para terminales de punto de venta.</p>
+          <span class="tags"><span class="tag">android</span><span class="tag">nfc</span><span class="tag">flutter</span><span class="tag">hardware</span></span>
+          <span class="post-card-read">Read article</span>
+        </a>
+        <a class="post-card" href="blog/es/sunmi-nfc-printer/index.html" data-lang-es data-lang-display="flex" style="display:none">
+          <span class="post-card-meta"><time datetime="2026-12-05">5 dic 2026</time> · <span>2 min de lectura</span></span>
+          <h3>NFC y impresora térmica en terminales Sunmi: lecciones aprendidas</h3>
+          <p>Notas de trinchera integrando un módulo NFC y una impresora Bluetooth en una app Flutter para terminales de punto de venta.</p>
+          <span class="tags"><span class="tag">android</span><span class="tag">nfc</span><span class="tag">flutter</span><span class="tag">hardware</span></span>
+          <span class="post-card-read">Leer artículo</span>
+        </a>
+        <a class="post-card" href="blog/ai-assisted-development/index.html" data-lang-en data-lang-display="flex">
+          <span class="post-card-meta"><time datetime="2026-11-28">28 Nov 2026</time> · <span>1 min read</span></span>
+          <h3>AI-assisted development: my 2026 SDLC</h3>
+          <p>How I use agents and AI assistants without losing control: where they help, where they get in the way, and what I always review by hand.</p>
+          <span class="tags"><span class="tag">ai</span><span class="tag">productivity</span><span class="tag">quality</span></span>
+          <span class="post-card-read">Read article</span>
+        </a>
+        <a class="post-card" href="blog/es/ai-assisted-development/index.html" data-lang-es data-lang-display="flex" style="display:none">
+          <span class="post-card-meta"><time datetime="2026-11-28">28 nov 2026</time> · <span>2 min de lectura</span></span>
+          <h3>Desarrollo asistido por IA: mi SDLC en 2026</h3>
+          <p>Cómo uso agentes y asistentes de IA sin perder el control: dónde aportan, dónde estorban y qué reviso siempre a mano.</p>
+          <span class="tags"><span class="tag">ia</span><span class="tag">productividad</span><span class="tag">calidad</span></span>
+          <span class="post-card-read">Leer artículo</span>
+        </a>
+        <a class="post-card" href="blog/hexagonal-flutter-bloc/index.html" data-lang-en data-lang-display="flex">
+          <span class="post-card-meta"><time datetime="2026-11-10">10 Nov 2026</time> · <span>2 min read</span></span>
+          <h3>Hexagonal architecture in Flutter with BLoC</h3>
+          <p>How I separate domain, use cases and infrastructure in a Flutter point-of-sale app without fighting the framework.</p>
+          <span class="tags"><span class="tag">flutter</span><span class="tag">architecture</span><span class="tag">bloc</span></span>
+          <span class="post-card-read">Read article</span>
+        </a>
+        <a class="post-card" href="blog/es/hexagonal-flutter-bloc/index.html" data-lang-es data-lang-display="flex" style="display:none">
+          <span class="post-card-meta"><time datetime="2026-11-10">10 nov 2026</time> · <span>2 min de lectura</span></span>
+          <h3>Arquitectura hexagonal en Flutter con BLoC</h3>
+          <p>Cómo separo dominio, casos de uso e infraestructura en una app Flutter de punto de venta sin pelear con el framework.</p>
+          <span class="tags"><span class="tag">flutter</span><span class="tag">arquitectura</span><span class="tag">bloc</span></span>
+          <span class="post-card-read">Leer artículo</span>
+        </a>
+        <!-- BLOG:LATEST:END -->
+      </div>
+      <p class="blog-all reveal"><a class="btn btn-ghost" href="blog/index.html" data-blog-link><span data-i18n-blog-all>Ver todas las entradas</span></a></p>
+    </div>
+  </section>
+
   <!-- ---------- CONTACTO ---------- -->
   <section id="contacto" class="contact" aria-labelledby="contacto-h">
     <div class="wrap">
@@ -676,372 +436,6 @@
   </div>
 </footer>
 
-<script>
-  // i18n data
-  const I18N = {
-    es: {
-      "skip": "Saltar al contenido",
-      "nav-profile": "Perfil",
-      "nav-experience": "Experiencia",
-      "nav-stack": "Stack",
-      "nav-education": "Formación",
-      "nav-contact": "Contacto",
-      "hero-available": "Disponible para nuevos retos",
-      "hero-lede": "Llevo <b>+14 años</b> convirtiendo ideas en producto móvil que la gente usa a diario: punto de venta, VoIP y apps con hardware real. <b>Kotlin, Jetpack Compose y Flutter</b>, arquitecturas limpias y una obsesión sana por el rendimiento y la calidad.",
-      "hero-cv": "Descargar CV",
-      "stat-years": "años en software",
-      "stat-android": "años en Android",
-      "stat-apps": "apps publicadas",
-      "stat-mba": "visión de negocio",
-      "card-now": "Ahora",
-      "card-role": "App de punto de venta Top-Up — retail & pagos",
-      "card-1": "Flutter + BLoC sobre arquitectura hexagonal",
-      "card-2": "NFC, impresora térmica y terminales Sunmi",
-      "card-3": "Entrega continua con Git, Jira y Fastlane",
-      "card-4": "AI-assisted development y agentes en el SDLC",
-      "sec-profile": "Perfil",
-      "profile-title": "Ingeniero de producto, no solo de pantallas",
-      "profile-p1": "Empecé en <b>BI y ERP</b> (Java, SQL Server, cubos OLAP) y desde 2014 mi carrera vive en móvil. Esa mezcla me dejó una ventaja: entiendo el dato y el negocio detrás de cada pantalla, y sé cuándo una decisión técnica ahorra dinero o la cuesta.",
-      "profile-p2": "Los últimos años los he pasado donde el móvil toca el mundo físico: <b>terminales de punto de venta con NFC e impresora térmica</b>, <b>SDKs de VoIP con WebRTC</b>, beacons, BLE y trackers GPS. Perfil de <b>R&D</b>: valido hipótesis, prototipo rápido y aterrizo la solución en producción con tests, CI/CD y estándares compartidos con el equipo.",
-      "profile-p3": "Me gusta el código que se puede leer dentro de un año: <b>MVVM, MVI, Clean y DDD</b> no son moda, son la forma de que un equipo de cinco no se pise. Y ahora incorporo <b>AI-assisted development</b> y orquestación de agentes al ciclo de vida del software, con criterio y revisión.",
-      "fact-location-title": "Galicia, España",
-      "fact-location": "Ourense / A Coruña · remoto y presencial",
-      "fact-domains-title": "Retail · VoIP · movilidad",
-      "fact-domains": "productos con hardware y terceros",
-      "fact-ref-title": "Referente técnico Android",
-      "fact-ref": "arquitectura, code review y mentoría",
-      "fact-mba-title": "MBA · EUDE Business School",
-      "fact-mba": "tecnología alineada con objetivos de negocio",
-      "sec-experience": "Experiencia",
-      "exp-title": "Dónde he construido producto",
-      "exp-subtitle": "De liderar el equipo de una app de retail en Caracas a ser la referencia Android en productos de comunicaciones en Galicia.",
-      "job1-meta": "A Coruña, Galicia · Producto: Top-Up (punto de venta)",
-      "job1-1": "Desarrollo y mantenimiento de la app de <b>punto de venta Top-Up en Flutter</b>, referente del canal retail de la compañía.",
-      "job1-2": "Diseño bajo <b>arquitectura hexagonal con BLoC</b>, aislando dominio y facilitando test y evolución de features.",
-      "job1-3": "Integración del <b>hardware del terminal Sunmi</b>: NFC, impresora térmica Bluetooth y periféricos, sobre Android e iOS.",
-      "job1-4": "Desarrollo de <b>librería para integración de módulo NFC</b> en Sunmi P3H",
-      "job1-5": "Análisis de mejoras y nuevas funcionalidades junto a negocio, con <b>desarrollo asistido por IA</b>.",
-      "job2-meta": "Vigo, Galicia · Producto: comunicaciones VoIP (Collaborator)",
-      "job2-1": "Desarrollo y mantenimiento del producto de <b>comunicaciones VoIP sobre Android</b>, con foco en estabilidad de llamadas y consumo de recursos.",
-      "job2-2": "Evolución del <b>SDK</b>: nuevas capacidades, compatibilidad y API pública para integradores.",
-      "job2-3": "Implementación de <b>WebRTC</b>, sockets y componentes de arquitectura con tests unitarios.",
-      "job2-4": "Integración continua con <b>Jenkins</b> dentro de un equipo de I+D.",
-      "job3-meta": "A Coruña, Galicia · 7 apps publicadas",
-      "job3-1": "Diseño y desarrollo <b>desde cero</b> de las aplicaciones Android de la compañía, siguiendo guías de Android.",
-      "job3-2": "Apps en <b>turismo, retail y salud</b>: Pilgrim, Alkira, GetBeacon, Pedasi Paradise, SuiteApp, FittingRooms y AirCovid.",
-      "job3-3": "Retos nativos: <b>Android TV Launcher</b> propio, <b>tracking GPS</b>, beacons y BLE con SmartBand.",
-      "job3-4": "Proyectos <b>Kotlin y Java</b> con MVVM y Material Design en equipos SCRUM; introducción de <b>Flutter</b> en el stack.",
-      "job4-meta": "Caracas, Venezuela · Antes: R&D Senior Engineer (sep. 2014 — abr. 2016)",
-      "job4-1": "Dirección del equipo de desarrollo de la app móvil <b>XSales</b> bajo <b>SCRUM</b>: planificación, requisitos y entrega.",
-      "job4-2": "Optimización de procesos y generación de <b>informes BI</b> para empresas de retail y gran consumo.",
-      "job4-3": "Como R&D Senior Engineer: desarrollo en <b>Java</b> con Design Patterns, SQLite, Volley y GPS tracking.",
-      "job5-meta": "Venezuela · Etapa de software de gestión, BI y ERP",
-      "job5-1": "Responsable técnico de herramientas de <b>gestión de software y helpdesk</b>; desarrollo sobre <b>COMPIERE ERP&CRM</b> en Java.",
-      "job5-2": "Aplicaciones web de TI y BI en <b>ASP.NET</b> con <b>cubos OLAP</b> (SSAS), BIRT y stored procedures en SQL Server.",
-      "sec-stack": "Stack",
-      "stack-title": "Con qué trabajo cada día",
-      "stack-mobile": "Móvil",
-      "stack-arch": "Arquitectura",
-      "stack-integrations": "Integraciones",
-      "stack-quality": "Calidad y entrega",
-      "stack-data": "Datos",
-      "stack-ai": "IA aplicada",
-      "sec-education": "Formación",
-      "edu-title": "Base técnica y de negocio",
-      "edu-1-title": "MBA — Máster en Dirección y Administración de Empresas",
-      "edu-1": "EUDE Business School · 2013 — 2014",
-      "edu-2-title": "Ingeniero en Informática",
-      "edu-2": "Universidad Católica Andrés Bello · 2006 — 2012",
-      "edu-3-title": "Full Stack Web Development Certification",
-      "edu-3": "freeCodeCamp · 2016 — 2017",
-      "languages": "Idiomas",
-      "lang-es": "Español",
-      "lang-native": "nativo",
-      "lang-en": "Inglés",
-      "lang-prof": "profesional",
-      "recognition": "Reconocimientos",
-      "rec-1": "<b>Competencia MSDE</b> — Microsoft",
-      "rec-2": "<b>The AppTourism Award</b>",
-      "certifications": "Certificaciones",
-      "cert-1": "Planificación y Administración del Tiempo",
-      "cert-2": "Compiere ERP & CRM",
-      "cert-3": "Curso MySQL",
-      "cert-4": "JavaScript Road Trip Part 1 & 2",
-      "contact-title": "¿Hablamos de tu próximo producto móvil?",
-      "contact-subtitle": "Abierto a roles senior de Android/Flutter y a colaboraciones técnicas. Respondo siempre, aunque sea para decir que no.",
-      "contact-cv": "Descargar CV (PDF)",
-      "footer": "Hecho a mano con HTML, CSS y cero frameworks."
-    },
-    en: {
-      "skip": "Skip to content",
-      "nav-profile": "Profile",
-      "nav-experience": "Experience",
-      "nav-stack": "Stack",
-      "nav-education": "Education",
-      "nav-contact": "Contact",
-      "hero-available": "Available for new challenges",
-      "hero-lede": "I've spent <b>+14 years</b> turning ideas into mobile products people use daily: point of sale, VoIP, and apps with real hardware. <b>Kotlin, Jetpack Compose and Flutter</b>, clean architectures and a healthy obsession with performance and quality.",
-      "hero-cv": "Download CV",
-      "stat-years": "years in software",
-      "stat-android": "years in Android",
-      "stat-apps": "apps published",
-      "stat-mba": "business vision",
-      "card-now": "Now",
-      "card-role": "Top-Up POS app — retail & payments",
-      "card-1": "Flutter + BLoC on hexagonal architecture",
-      "card-2": "NFC, thermal printer and Sunmi terminals",
-      "card-3": "Continuous delivery with Git, Jira and Fastlane",
-      "card-4": "AI-assisted development and agents in the SDLC",
-      "sec-profile": "Profile",
-      "profile-title": "Product engineer, not just screens",
-      "profile-p1": "I started in <b>BI and ERP</b> (Java, SQL Server, OLAP cubes) and since 2014 my career has lived in mobile. That mix gave me an edge: I understand the data and the business behind every screen, and I know when a technical decision saves money or costs it.",
-      "profile-p2": "The last few years I've worked where mobile meets the physical world: <b>POS terminals with NFC and thermal printer</b>, <b>VoIP SDKs with WebRTC</b>, beacons, BLE and GPS trackers. <b>R&D</b> profile: I validate hypotheses, prototype fast, and land solutions in production with tests, CI/CD and shared standards with the team.",
-      "profile-p3": "I like code that can be read a year from now: <b>MVVM, MVI, Clean and DDD</b> aren't trends, they're how a team of five doesn't step on each other. And now I bring <b>AI-assisted development</b> and agent orchestration into the software lifecycle, with judgment and review.",
-      "fact-location-title": "Galicia, Spain",
-      "fact-location": "Ourense / A Coruña · remote and on-site",
-      "fact-domains-title": "Retail · VoIP · mobility",
-      "fact-domains": "products with hardware and third parties",
-      "fact-ref-title": "Android Technical Lead",
-      "fact-ref": "architecture, code review and mentoring",
-      "fact-mba-title": "MBA · EUDE Business School",
-      "fact-mba": "technology aligned with business goals",
-      "sec-experience": "Experience",
-      "exp-title": "Where I've built product",
-      "exp-subtitle": "From leading a retail app team in Caracas to becoming the Android reference for communications products in Galicia.",
-      "job1-meta": "A Coruña, Galicia · Product: Top-Up (POS)",
-      "job1-1": "Development and maintenance of the <b>Top-Up POS app in Flutter</b>, flagship of the company's retail channel.",
-      "job1-2": "Designed under <b>hexagonal architecture with BLoC</b>, isolating domain and enabling testability and feature evolution.",
-      "job1-3": "Integration of <b>Sunmi terminal hardware</b>: NFC, Bluetooth thermal printer and peripherals, on Android and iOS.",
-      "job1-4": "Development of <b>library for NFC module integration</b> on Sunmi P3H",
-      "job1-5": "Analysis of improvements and new features with business, using <b>AI-assisted development</b>.",
-      "job2-meta": "Vigo, Galicia · Product: VoIP communications (Collaborator)",
-      "job2-1": "Development and maintenance of the <b>VoIP communications product on Android</b>, focused on call stability and resource consumption.",
-      "job2-2": "<b>SDK</b> evolution: new capabilities, compatibility and public API for integrators.",
-      "job2-3": "Implementation of <b>WebRTC</b>, sockets and architecture components with unit tests.",
-      "job2-4": "Continuous integration with <b>Jenkins</b> within an R&D team.",
-      "job3-meta": "A Coruña, Galicia · 7 apps published",
-      "job3-1": "Design and development <b>from scratch</b> of the company's Android applications, following Android guidelines.",
-      "job3-2": "Apps in <b>tourism, retail and health</b>: Pilgrim, Alkira, GetBeacon, Pedasi Paradise, SuiteApp, FittingRooms and AirCovid.",
-      "job3-3": "Native challenges: custom <b>Android TV Launcher</b>, <b>GPS tracking</b>, beacons and BLE with SmartBand.",
-      "job3-4": "<b>Kotlin and Java</b> projects with MVVM and Material Design in SCRUM teams; introduction of <b>Flutter</b> into the stack.",
-      "job4-meta": "Caracas, Venezuela · Previously: R&D Senior Engineer (sep. 2014 — apr. 2016)",
-      "job4-1": "Leadership of the <b>XSales</b> mobile app development team under <b>SCRUM</b>: planning, requirements and delivery.",
-      "job4-2": "Process optimization and generation of <b>BI reports</b> for retail and FMCG companies.",
-      "job4-3": "As R&D Senior Engineer: development in <b>Java</b> with Design Patterns, SQLite, Volley and GPS tracking.",
-      "job5-meta": "Venezuela · Management software, BI and ERP stage",
-      "job5-1": "Technical lead for <b>software management and helpdesk tools</b>; development on <b>COMPIERE ERP&CRM</b> in Java.",
-      "job5-2": "IT and BI web applications in <b>ASP.NET</b> with <b>OLAP cubes</b> (SSAS), BIRT and stored procedures in SQL Server.",
-      "sec-stack": "Stack",
-      "stack-title": "What I work with daily",
-      "stack-mobile": "Mobile",
-      "stack-arch": "Architecture",
-      "stack-integrations": "Integrations",
-      "stack-quality": "Quality & Delivery",
-      "stack-data": "Data",
-      "stack-ai": "Applied AI",
-      "sec-education": "Education",
-      "edu-title": "Technical and business foundation",
-      "edu-1-title": "MBA — Master in Business Administration",
-      "edu-1": "EUDE Business School · 2013 — 2014",
-      "edu-2-title": "Computer Engineering",
-      "edu-2": "Universidad Católica Andrés Bello · 2006 — 2012",
-      "edu-3-title": "Full Stack Web Development Certification",
-      "edu-3": "freeCodeCamp · 2016 — 2017",
-      "languages": "Languages",
-      "lang-es": "Spanish",
-      "lang-native": "native",
-      "lang-en": "English",
-      "lang-prof": "professional",
-      "recognition": "Recognition",
-      "rec-1": "<b>MSDE Competency</b> — Microsoft",
-      "rec-2": "<b>The AppTourism Award</b>",
-      "certifications": "Certifications",
-      "cert-1": "Time Planning and Management",
-      "cert-2": "Compiere ERP & CRM",
-      "cert-3": "MySQL Course",
-      "cert-4": "JavaScript Road Trip Part 1 & 2",
-      "contact-title": "Let's talk about your next mobile product?",
-      "contact-subtitle": "Open to senior Android/Flutter roles and technical collaborations. I always reply, even if it's to say no.",
-      "contact-cv": "Download CV (PDF)",
-      "footer": "Handcrafted with HTML, CSS and zero frameworks."
-    }
-  };
-
-  // language toggle
-  (function () {
-    var btn = document.getElementById('langSwitch');
-    var root = document.documentElement;
-    var currentLang = 'en';
-
-    function applyLang(lang) {
-      currentLang = lang;
-      var dict = I18N[lang];
-      document.querySelectorAll('[data-i18n-skip]').forEach(function(el) { el.textContent = dict.skip; });
-      document.querySelectorAll('[data-i18n-nav-profile]').forEach(function(el) { el.textContent = dict['nav-profile']; });
-      document.querySelectorAll('[data-i18n-nav-experience]').forEach(function(el) { el.textContent = dict['nav-experience']; });
-      document.querySelectorAll('[data-i18n-nav-stack]').forEach(function(el) { el.textContent = dict['nav-stack']; });
-      document.querySelectorAll('[data-i18n-nav-education]').forEach(function(el) { el.textContent = dict['nav-education']; });
-      document.querySelectorAll('[data-i18n-nav-contact]').forEach(function(el) { el.textContent = dict['nav-contact']; });
-      document.querySelectorAll('[data-i18n-hero-available]').forEach(function(el) { el.textContent = dict['hero-available']; });
-      document.querySelectorAll('[data-i18n-hero-lede]').forEach(function(el) { el.innerHTML = dict['hero-lede']; });
-      document.querySelectorAll('[data-i18n-hero-cv]').forEach(function(el) { el.textContent = dict['hero-cv']; });
-      document.querySelectorAll('[data-i18n-stat-years]').forEach(function(el) { el.textContent = dict['stat-years']; });
-      document.querySelectorAll('[data-i18n-stat-android]').forEach(function(el) { el.textContent = dict['stat-android']; });
-      document.querySelectorAll('[data-i18n-stat-apps]').forEach(function(el) { el.textContent = dict['stat-apps']; });
-      document.querySelectorAll('[data-i18n-stat-mba]').forEach(function(el) { el.textContent = dict['stat-mba']; });
-      document.querySelectorAll('[data-i18n-card-now]').forEach(function(el) { el.textContent = dict['card-now']; });
-      document.querySelectorAll('[data-i18n-card-role]').forEach(function(el) { el.textContent = dict['card-role']; });
-      document.querySelectorAll('[data-i18n-card-1]').forEach(function(el) { el.textContent = dict['card-1']; });
-      document.querySelectorAll('[data-i18n-card-2]').forEach(function(el) { el.textContent = dict['card-2']; });
-      document.querySelectorAll('[data-i18n-card-3]').forEach(function(el) { el.textContent = dict['card-3']; });
-      document.querySelectorAll('[data-i18n-card-4]').forEach(function(el) { el.textContent = dict['card-4']; });
-      document.querySelectorAll('[data-i18n-sec-profile]').forEach(function(el) { el.textContent = dict['sec-profile']; });
-      document.querySelectorAll('[data-i18n-profile-title]').forEach(function(el) { el.textContent = dict['profile-title']; });
-      document.querySelectorAll('[data-i18n-profile-p1]').forEach(function(el) { el.innerHTML = dict['profile-p1']; });
-      document.querySelectorAll('[data-i18n-profile-p2]').forEach(function(el) { el.innerHTML = dict['profile-p2']; });
-      document.querySelectorAll('[data-i18n-profile-p3]').forEach(function(el) { el.innerHTML = dict['profile-p3']; });
-      document.querySelectorAll('[data-i18n-fact-location-title]').forEach(function(el) { el.textContent = dict['fact-location-title']; });
-      document.querySelectorAll('[data-i18n-fact-location]').forEach(function(el) { el.textContent = dict['fact-location']; });
-      document.querySelectorAll('[data-i18n-fact-domains-title]').forEach(function(el) { el.textContent = dict['fact-domains-title']; });
-      document.querySelectorAll('[data-i18n-fact-domains]').forEach(function(el) { el.textContent = dict['fact-domains']; });
-      document.querySelectorAll('[data-i18n-fact-ref-title]').forEach(function(el) { el.textContent = dict['fact-ref-title']; });
-      document.querySelectorAll('[data-i18n-fact-ref]').forEach(function(el) { el.textContent = dict['fact-ref']; });
-      document.querySelectorAll('[data-i18n-fact-mba-title]').forEach(function(el) { el.textContent = dict['fact-mba-title']; });
-      document.querySelectorAll('[data-i18n-fact-mba]').forEach(function(el) { el.textContent = dict['fact-mba']; });
-      document.querySelectorAll('[data-i18n-sec-experience]').forEach(function(el) { el.textContent = dict['sec-experience']; });
-      document.querySelectorAll('[data-i18n-exp-title]').forEach(function(el) { el.textContent = dict['exp-title']; });
-      document.querySelectorAll('[data-i18n-exp-subtitle]').forEach(function(el) { el.textContent = dict['exp-subtitle']; });
-      document.querySelectorAll('[data-i18n-job1-meta]').forEach(function(el) { el.textContent = dict['job1-meta']; });
-      document.querySelectorAll('[data-i18n-job1-1]').forEach(function(el) { el.innerHTML = dict['job1-1']; });
-      document.querySelectorAll('[data-i18n-job1-2]').forEach(function(el) { el.innerHTML = dict['job1-2']; });
-      document.querySelectorAll('[data-i18n-job1-3]').forEach(function(el) { el.innerHTML = dict['job1-3']; });
-      document.querySelectorAll('[data-i18n-job1-4]').forEach(function(el) { el.innerHTML = dict['job1-4']; });
-      document.querySelectorAll('[data-i18n-job1-5]').forEach(function(el) { el.innerHTML = dict['job1-5']; });
-      document.querySelectorAll('[data-i18n-job2-meta]').forEach(function(el) { el.textContent = dict['job2-meta']; });
-      document.querySelectorAll('[data-i18n-job2-1]').forEach(function(el) { el.innerHTML = dict['job2-1']; });
-      document.querySelectorAll('[data-i18n-job2-2]').forEach(function(el) { el.innerHTML = dict['job2-2']; });
-      document.querySelectorAll('[data-i18n-job2-3]').forEach(function(el) { el.innerHTML = dict['job2-3']; });
-      document.querySelectorAll('[data-i18n-job2-4]').forEach(function(el) { el.innerHTML = dict['job2-4']; });
-      document.querySelectorAll('[data-i18n-job3-meta]').forEach(function(el) { el.textContent = dict['job3-meta']; });
-      document.querySelectorAll('[data-i18n-job3-1]').forEach(function(el) { el.innerHTML = dict['job3-1']; });
-      document.querySelectorAll('[data-i18n-job3-2]').forEach(function(el) { el.innerHTML = dict['job3-2']; });
-      document.querySelectorAll('[data-i18n-job3-3]').forEach(function(el) { el.innerHTML = dict['job3-3']; });
-      document.querySelectorAll('[data-i18n-job3-4]').forEach(function(el) { el.innerHTML = dict['job3-4']; });
-      document.querySelectorAll('[data-i18n-job4-meta]').forEach(function(el) { el.textContent = dict['job4-meta']; });
-      document.querySelectorAll('[data-i18n-job4-1]').forEach(function(el) { el.innerHTML = dict['job4-1']; });
-      document.querySelectorAll('[data-i18n-job4-2]').forEach(function(el) { el.innerHTML = dict['job4-2']; });
-      document.querySelectorAll('[data-i18n-job4-3]').forEach(function(el) { el.innerHTML = dict['job4-3']; });
-      document.querySelectorAll('[data-i18n-job5-meta]').forEach(function(el) { el.textContent = dict['job5-meta']; });
-      document.querySelectorAll('[data-i18n-job5-1]').forEach(function(el) { el.innerHTML = dict['job5-1']; });
-      document.querySelectorAll('[data-i18n-job5-2]').forEach(function(el) { el.innerHTML = dict['job5-2']; });
-      document.querySelectorAll('[data-i18n-sec-stack]').forEach(function(el) { el.textContent = dict['sec-stack']; });
-      document.querySelectorAll('[data-i18n-stack-title]').forEach(function(el) { el.textContent = dict['stack-title']; });
-      document.querySelectorAll('[data-i18n-stack-mobile]').forEach(function(el) { el.textContent = dict['stack-mobile']; });
-      document.querySelectorAll('[data-i18n-stack-arch]').forEach(function(el) { el.textContent = dict['stack-arch']; });
-      document.querySelectorAll('[data-i18n-stack-integrations]').forEach(function(el) { el.textContent = dict['stack-integrations']; });
-      document.querySelectorAll('[data-i18n-stack-quality]').forEach(function(el) { el.textContent = dict['stack-quality']; });
-      document.querySelectorAll('[data-i18n-stack-data]').forEach(function(el) { el.textContent = dict['stack-data']; });
-      document.querySelectorAll('[data-i18n-stack-ai]').forEach(function(el) { el.textContent = dict['stack-ai']; });
-      document.querySelectorAll('[data-i18n-sec-education]').forEach(function(el) { el.textContent = dict['sec-education']; });
-      document.querySelectorAll('[data-i18n-edu-title]').forEach(function(el) { el.textContent = dict['edu-title']; });
-      document.querySelectorAll('[data-i18n-edu-1-title]').forEach(function(el) { el.textContent = dict['edu-1-title']; });
-      document.querySelectorAll('[data-i18n-edu-1]').forEach(function(el) { el.textContent = dict['edu-1']; });
-      document.querySelectorAll('[data-i18n-edu-2-title]').forEach(function(el) { el.textContent = dict['edu-2-title']; });
-      document.querySelectorAll('[data-i18n-edu-2]').forEach(function(el) { el.textContent = dict['edu-2']; });
-      document.querySelectorAll('[data-i18n-edu-3-title]').forEach(function(el) { el.textContent = dict['edu-3-title']; });
-      document.querySelectorAll('[data-i18n-edu-3]').forEach(function(el) { el.textContent = dict['edu-3']; });
-      document.querySelectorAll('[data-i18n-languages]').forEach(function(el) { el.textContent = dict['languages']; });
-      document.querySelectorAll('[data-i18n-lang-es]').forEach(function(el) { el.textContent = dict['lang-es']; });
-      document.querySelectorAll('[data-i18n-lang-native]').forEach(function(el) { el.textContent = dict['lang-native']; });
-      document.querySelectorAll('[data-i18n-lang-en]').forEach(function(el) { el.textContent = dict['lang-en']; });
-      document.querySelectorAll('[data-i18n-lang-prof]').forEach(function(el) { el.textContent = dict['lang-prof']; });
-      document.querySelectorAll('[data-i18n-recognition]').forEach(function(el) { el.textContent = dict['recognition']; });
-      document.querySelectorAll('[data-i18n-rec-1]').forEach(function(el) { el.innerHTML = dict['rec-1']; });
-      document.querySelectorAll('[data-i18n-rec-2]').forEach(function(el) { el.innerHTML = dict['rec-2']; });
-      document.querySelectorAll('[data-i18n-certifications]').forEach(function(el) { el.textContent = dict['certifications']; });
-      document.querySelectorAll('[data-i18n-cert-1]').forEach(function(el) { el.textContent = dict['cert-1']; });
-      document.querySelectorAll('[data-i18n-cert-2]').forEach(function(el) { el.textContent = dict['cert-2']; });
-      document.querySelectorAll('[data-i18n-cert-3]').forEach(function(el) { el.textContent = dict['cert-3']; });
-      document.querySelectorAll('[data-i18n-cert-4]').forEach(function(el) { el.textContent = dict['cert-4']; });
-      document.querySelectorAll('[data-i18n-contact-title]').forEach(function(el) { el.textContent = dict['contact-title']; });
-      document.querySelectorAll('[data-i18n-contact-subtitle]').forEach(function(el) { el.textContent = dict['contact-subtitle']; });
-      document.querySelectorAll('[data-i18n-contact-cv]').forEach(function(el) { el.textContent = dict['contact-cv']; });
-      document.querySelectorAll('[data-i18n-footer]').forEach(function(el) { el.textContent = dict['footer']; });
-
-      // CV download follows the active language
-      var cvFile = lang === 'es' ? 'CV_Oscar_Cid_es.pdf' : 'CV_Oscar_Cid.pdf';
-      document.querySelectorAll('[data-cv-download]').forEach(function(a) { a.setAttribute('href', cvFile); });
-
-      // update html lang
-      root.lang = lang;
-      // update button
-      btn.setAttribute('aria-pressed', lang === 'en');
-      btn.setAttribute('aria-label', lang === 'es' ? 'Switch to English' : 'Cambiar a español');
-      document.querySelectorAll('[data-lang-es]').forEach(function(el) { el.style.display = lang === 'es' ? 'inline' : 'none'; });
-      document.querySelectorAll('[data-lang-en]').forEach(function(el) { el.style.display = lang === 'en' ? 'inline' : 'none'; });
-      try { localStorage.setItem('lang', lang); } catch (e) {}
-    }
-
-    // init from localStorage, default to English
-    var savedLang = null;
-    try { savedLang = localStorage.getItem('lang'); } catch (e) {}
-    if (savedLang && I18N[savedLang]) {
-      applyLang(savedLang);
-    } else {
-      applyLang('en');
-    }
-
-    btn.addEventListener('click', function () {
-      var next = currentLang === 'es' ? 'en' : 'es';
-      applyLang(next);
-    });
-  })();
-
-  // theme toggle
-  (function () {
-    var btn = document.getElementById('theme');
-    var root = document.documentElement;
-    var meta = document.querySelector('meta[name="theme-color"]');
-    function sync() {
-      var dark = root.dataset.theme === 'dark';
-      btn.setAttribute('aria-pressed', dark);
-      btn.setAttribute('aria-label', dark ? 'Activar tema claro' : 'Activar tema oscuro');
-      if (meta) meta.setAttribute('content', dark ? '#081520' : '#0b2239');
-    }
-    btn.addEventListener('click', function () {
-      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      sync();
-    });
-    sync();
-  })();
-
-  // sticky nav border
-  (function () {
-    var nav = document.getElementById('nav');
-    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
-    onScroll();
-    addEventListener('scroll', onScroll, { passive: true });
-  })();
-
-  // reveal on scroll
-  (function () {
-    var items = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window) ||
-        matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      items.forEach(function (el) { el.classList.add('in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-  })();
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desarrollo asistido por IA: mi SDLC en 2026 — Oscar Cid</title>
+<meta name="description" content="Cómo uso agentes y asistentes de IA sin perder el control: dónde aportan, dónde estorban y qué reviso siempre a mano.">
+<meta name="author" content="Oscar Cid">
+<meta name="theme-color" content="#0b2239">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oscar Cid">
+<meta property="og:title" content="Desarrollo asistido por IA: mi SDLC en 2026 — Oscar Cid">
+<meta property="og:description" content="Cómo uso agentes y asistentes de IA sin perder el control: dónde aportan, dónde estorban y qué reviso siempre a mano.">
+<meta property="og:url" content="https://oscarcidcoder.github.io/know-me/blog/es/ai-assisted-development/">
+<link rel="canonical" href="https://oscarcidcoder.github.io/know-me/blog/es/ai-assisted-development/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7c86'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EOC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="alternate" type="application/rss+xml" title="Oscar Cid — Blog (ES)" href="../feed.xml">
+<script>
+  // set theme before paint (no flash of wrong theme)
+  (function () {
+    document.documentElement.classList.add('js');
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || 'dark';
+  })();
+</script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Desarrollo asistido por IA: mi SDLC en 2026","description":"Cómo uso agentes y asistentes de IA sin perder el control: dónde aportan, dónde estorban y qué reviso siempre a mano.","datePublished":"2026-11-28","dateModified":"2026-11-28","inLanguage":"es-ES","author":{"@type":"Person","name":"Oscar Cid","url":"https://oscarcidcoder.github.io/know-me/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://oscarcidcoder.github.io/know-me/blog/es/ai-assisted-development/"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">Saltar al contenido</a>
+
+<nav class="nav" id="nav" aria-label="Navegación principal">
+  <div class="wrap nav-in">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-mark" aria-hidden="true">OC</span>
+      <span>Oscar Cid<small>Senior Mobile Engineer</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="../../../index.html#perfil">Perfil</a>
+      <a href="../../../index.html#experiencia">Experiencia</a>
+      <a href="../../../index.html#stack">Stack</a>
+      <a href="../../../index.html#formacion">Formación</a>
+      <a href="../index.html" aria-current="page">Blog</a>
+      <a href="../../../index.html#contacto">Contacto</a>
+    </div>
+    <a class="lang-switch" href="../../ai-assisted-development/index.html" data-lang-nav="en" aria-label="Switch to English">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>EN</span>
+    </a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle theme">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="content">
+  <article class="post-wrap">
+    <header class="post-head">
+      <a class="post-back" href="../index.html">← Volver al blog</a>
+      <p class="eyebrow">Blog</p>
+      <h1 class="post-title">Desarrollo asistido por IA: mi SDLC en 2026</h1>
+      <div class="post-meta">
+        <time datetime="2026-11-28">28 nov 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>2 min de lectura</span>
+        <span class="dot" aria-hidden="true"></span><span class="tags" style="border:0;padding:0;margin:0"><span class="tag">ia</span><span class="tag">productividad</span><span class="tag">calidad</span></span>
+      </div>
+      <p class="post-translation">También disponible en <a href="../../ai-assisted-development/index.html" data-lang-nav="en">English</a></p>
+      <nav class="toc" aria-label="En esta página">
+        <p class="toc-title">En esta página</p>
+        <ol><li><a href="#donde-la-ia-aporta-de-verdad">Dónde la IA aporta de verdad</a></li><li><a href="#donde-no-cedo-el-volante">Dónde no cedo el volante</a></li><li><a href="#un-flujo-de-trabajo-concreto">Un flujo de trabajo concreto</a></li><li><a href="#lo-que-reviso-siempre-a-mano">Lo que reviso siempre a mano</a></li><li><a href="#cierre">Cierre</a></li></ol>
+      </nav>
+    </header>
+
+    <div class="prose">
+<p>Llevo más de una década escribiendo software y la IA no ha cambiado <em>qué</em> construyo, pero sí ha cambiado mucho <em>cómo</em> lo construyo. La diferencia entre un asistente útil y una fuente de deuda técnica está en las reglas con las que lo usas.</p>
+<h2 id="donde-la-ia-aporta-de-verdad">Dónde la IA aporta de verdad</h2>
+<ul><li><strong>Exploración de código heredado</strong>: resumir clases enormes y localizar puntos de entrada.</li><li><strong>Prototipado rápido</strong>: un primer esqueleto que luego refino a mano.</li><li><strong>Tests</strong>: proponer casos límite que se me escapan a las 18:00.</li><li><strong>Refactor asistido</strong>: renombrar, extraer y aplicar patrones de forma consistente.</li><li><strong>Documentación</strong>: README, changelogs y descripciones de PR.</li></ul>
+<h2 id="donde-no-cedo-el-volante">Dónde no cedo el volante</h2>
+<table><thead><tr><th>Tarea</th><th>Quién decide</th></tr></thead><tbody><tr><td>Diseño de arquitectura</td><td>yo + el equipo</td></tr><tr><td>Revisión de seguridad</td><td>yo, siempre</td></tr><tr><td>Merge a <code>main</code></td><td>revisión humana obligatoria</td></tr><tr><td>Generación de boilerplate</td><td>la IA, con revisión</td></tr><tr><td>Nombres de dominio</td><td>yo</td></tr></tbody></table>
+<blockquote><p>La IA escribe rápido, pero el criterio de si el código es correcto sigue siendo tuyo.</p></blockquote>
+<h2 id="un-flujo-de-trabajo-concreto">Un flujo de trabajo concreto</h2>
+<p>Lo que mejor me funciona son ciclos cortos con verificación automática en cada paso:</p>
+<pre data-lang="bash"><code class="language-bash"><span class="tok-com"># 1. Rama limpia con una tarea acotada</span>
+git switch -c feat/nfc-timeout
+
+<span class="tok-com"># 2. Generar cambios con el agente sobre un alcance pequeño</span>
+<span class="tok-com"># 3. Ejecutar la batería de calidad antes de mirar el diff</span>
+flutter analyze &amp;&amp; flutter test
+
+<span class="tok-com"># 4. Revisar el diff como si lo hubiera escrito un junior</span>
+git diff --stat</code></pre>
+<p>Si un paso falla, el agente ve el error y vuelve a intentarlo, pero <strong>nunca</strong> se salta la verificación. El objetivo no es delegar responsabilidad, es acelerar la parte mecánica.</p>
+<h2 id="lo-que-reviso-siempre-a-mano">Lo que reviso siempre a mano</h2>
+<ol><li>Dependencias nuevas — una línea en <code>pubspec.yaml</code> puede traer un árbol entero.</li><li>Manejo de errores y estados borde.</li><li>Permisos y datos sensibles.</li><li>Concurrencia: <code>async</code>, streams y cancelación.</li><li>Todo lo que toque dinero, pagos o hardware.</li></ol>
+<h2 id="cierre">Cierre</h2>
+<p>La IA ha subido el techo de lo que una sola persona puede sostener. Pero el suelo lo sigue marcando la disciplina: tests, revisión y entender el negocio. Si el asistente escribe el código, tú sigues siendo responsable de lo que pasa en producción.</p>
+<p>¿Y tú cómo lo usas? Me interesa comparar flujos — puedes escribirme desde la sección de contacto.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Oscar Cid · Senior Mobile Engineer</span>
+    <span class="foot-links">
+      <a href="../../../index.html">Inicio</a>
+      <a href="../index.html">Blog</a>
+      <a href="../feed.xml">RSS</a>
+      <span>Hecho a mano con HTML, CSS y cero frameworks.</span>
+    </span>
+  </div>
+</footer>
+
+<script src="../../../assets/blog.js" defer></script>
+</body>
+</html>

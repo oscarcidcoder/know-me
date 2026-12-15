@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura hexagonal en Flutter con BLoC — Oscar Cid</title>
+<meta name="description" content="Cómo separo dominio, casos de uso e infraestructura en una app Flutter de punto de venta sin pelear con el framework.">
+<meta name="author" content="Oscar Cid">
+<meta name="theme-color" content="#0b2239">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oscar Cid">
+<meta property="og:title" content="Arquitectura hexagonal en Flutter con BLoC — Oscar Cid">
+<meta property="og:description" content="Cómo separo dominio, casos de uso e infraestructura en una app Flutter de punto de venta sin pelear con el framework.">
+<meta property="og:url" content="https://oscarcidcoder.github.io/know-me/blog/es/hexagonal-flutter-bloc/">
+<link rel="canonical" href="https://oscarcidcoder.github.io/know-me/blog/es/hexagonal-flutter-bloc/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7c86'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EOC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="alternate" type="application/rss+xml" title="Oscar Cid — Blog (ES)" href="../feed.xml">
+<script>
+  // set theme before paint (no flash of wrong theme)
+  (function () {
+    document.documentElement.classList.add('js');
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || 'dark';
+  })();
+</script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Arquitectura hexagonal en Flutter con BLoC","description":"Cómo separo dominio, casos de uso e infraestructura en una app Flutter de punto de venta sin pelear con el framework.","datePublished":"2026-11-10","dateModified":"2026-11-10","inLanguage":"es-ES","author":{"@type":"Person","name":"Oscar Cid","url":"https://oscarcidcoder.github.io/know-me/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://oscarcidcoder.github.io/know-me/blog/es/hexagonal-flutter-bloc/"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">Saltar al contenido</a>
+
+<nav class="nav" id="nav" aria-label="Navegación principal">
+  <div class="wrap nav-in">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-mark" aria-hidden="true">OC</span>
+      <span>Oscar Cid<small>Senior Mobile Engineer</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="../../../index.html#perfil">Perfil</a>
+      <a href="../../../index.html#experiencia">Experiencia</a>
+      <a href="../../../index.html#stack">Stack</a>
+      <a href="../../../index.html#formacion">Formación</a>
+      <a href="../index.html" aria-current="page">Blog</a>
+      <a href="../../../index.html#contacto">Contacto</a>
+    </div>
+    <a class="lang-switch" href="../../hexagonal-flutter-bloc/index.html" data-lang-nav="en" aria-label="Switch to English">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>EN</span>
+    </a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle theme">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="content">
+  <article class="post-wrap">
+    <header class="post-head">
+      <a class="post-back" href="../index.html">← Volver al blog</a>
+      <p class="eyebrow">Blog</p>
+      <h1 class="post-title">Arquitectura hexagonal en Flutter con BLoC</h1>
+      <div class="post-meta">
+        <time datetime="2026-11-10">10 nov 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>2 min de lectura</span>
+        <span class="dot" aria-hidden="true"></span><span class="tags" style="border:0;padding:0;margin:0"><span class="tag">flutter</span><span class="tag">arquitectura</span><span class="tag">bloc</span></span>
+      </div>
+      <p class="post-translation">También disponible en <a href="../../hexagonal-flutter-bloc/index.html" data-lang-nav="en">English</a></p>
+      <nav class="toc" aria-label="En esta página">
+        <p class="toc-title">En esta página</p>
+        <ol><li><a href="#el-problema-de-siempre">El problema de siempre</a></li><li><a href="#un-puerto-dos-adaptadores">Un puerto, dos adaptadores</a></li><li><a href="#la-tabla-de-costes">La tabla de costes</a></li><li><a href="#checklist-antes-de-dar-una-feature-por-terminada">Checklist antes de dar una feature por terminada</a></li><li><a href="#cierre">Cierre</a></li></ol>
+      </nav>
+    </header>
+
+    <div class="prose">
+<p>Cuando una app de punto de venta tiene que hablar con un lector NFC, una impresora térmica y una API de pagos, el framework deja de ser el centro de la conversación. La <strong>arquitectura hexagonal</strong> (ports &amp; adapters) es lo que me permite cambiar cualquiera de esas piezas sin tocar las reglas de negocio.</p>
+<blockquote><p>La UI es un detalle. La base de datos es un detalle. El hardware también es un detalle.</p></blockquote>
+<h2 id="el-problema-de-siempre">El problema de siempre</h2>
+<p>En apps que crecen rápido, la lógica de negocio acaba repartida entre widgets, controladores y llamadas HTTP. Cuando cambia el proveedor de impresión o llega un terminal nuevo, el cambio atraviesa media app.</p>
+<p>Con arquitectura hexagonal el flujo queda así:</p>
+<ol><li><strong>Dominio</strong> — entidades y reglas puras, sin imports de Flutter ni de paquetes.</li><li><strong>Casos de uso</strong> — orquestan el dominio y definen los <em>puertos</em> que necesitan.</li><li><strong>Adaptadores</strong> — implementan los puertos: HTTP, base de datos, NFC, impresora.</li><li><strong>Presentación</strong> — BLoC + widgets que solo conocen casos de uso.</li></ol>
+<h2 id="un-puerto-dos-adaptadores">Un puerto, dos adaptadores</h2>
+<p>Un ejemplo real: la app necesita imprimir un comprobante. El dominio no sabe si la impresora es Bluetooth, USB o un terminal integral.</p>
+<pre data-lang="dart"><code class="language-dart"><span class="tok-com">// domain/ports/receipt_printer.dart</span>
+<span class="tok-kw">abstract</span> <span class="tok-kw">interface</span> <span class="tok-kw">class</span> <span class="tok-type">ReceiptPrinter</span> {
+  <span class="tok-type">Future</span>&lt;<span class="tok-kw">void</span>&gt; <span class="tok-fn">print</span>(<span class="tok-type">Receipt</span> receipt);
+  <span class="tok-type">Future</span>&lt;bool&gt; <span class="tok-fn">isAvailable</span>();
+}
+
+<span class="tok-com">// infra/sunmi/sunmi_receipt_printer.dart</span>
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> <span class="tok-type">SunmiReceiptPrinter</span> <span class="tok-kw">implements</span> <span class="tok-type">ReceiptPrinter</span> {
+  <span class="tok-fn">SunmiReceiptPrinter</span>(<span class="tok-kw">this</span>._channel);
+
+  <span class="tok-kw">final</span> <span class="tok-type">SunmiPrinterChannel</span> _channel;
+
+  @override
+  <span class="tok-type">Future</span>&lt;bool&gt; <span class="tok-fn">isAvailable</span>() =&gt; _channel.<span class="tok-fn">status</span>() == <span class="tok-type">PrinterStatus</span>.ready;
+
+  @override
+  <span class="tok-type">Future</span>&lt;<span class="tok-kw">void</span>&gt; <span class="tok-fn">print</span>(<span class="tok-type">Receipt</span> receipt) <span class="tok-kw">async</span> {
+    <span class="tok-kw">await</span> _channel.<span class="tok-fn">printText</span>(receipt.<span class="tok-fn">toFormattedText</span>());
+    <span class="tok-kw">await</span> _channel.<span class="tok-fn">feed</span>(<span class="tok-num">3</span>);
+  }
+}</code></pre>
+<p>El caso de uso queda aislado y es trivial de testear con un <code>FakeReceiptPrinter</code>:</p>
+<pre data-lang="dart"><code class="language-dart"><span class="tok-kw">class</span> <span class="tok-type">FakeReceiptPrinter</span> <span class="tok-kw">implements</span> <span class="tok-type">ReceiptPrinter</span> {
+  <span class="tok-kw">final</span> printed = &lt;<span class="tok-type">Receipt</span>&gt;[];
+  @override
+  <span class="tok-type">Future</span>&lt;bool&gt; <span class="tok-fn">isAvailable</span>() <span class="tok-kw">async</span> =&gt; <span class="tok-kw">true</span>;
+  @override
+  <span class="tok-type">Future</span>&lt;<span class="tok-kw">void</span>&gt; <span class="tok-fn">print</span>(<span class="tok-type">Receipt</span> receipt) <span class="tok-kw">async</span> =&gt; printed.<span class="tok-fn">add</span>(receipt);
+}</code></pre>
+<h2 id="la-tabla-de-costes">La tabla de costes</h2>
+<table><thead><tr><th>Capa</th><th>Depende de</th><th>Probar con</th></tr></thead><tbody><tr><td>Dominio</td><td>nada</td><td>tests unitarios puros</td></tr><tr><td>Casos de uso</td><td>puertos</td><td>fakes en memoria</td></tr><tr><td>Adaptadores</td><td>SDKs, hardware, red</td><td>integración / manual</td></tr><tr><td>Presentación</td><td>casos de uso</td><td>widget tests + BLoC</td></tr></tbody></table>
+<p>Esta separación tiene un coste honesto: <strong>más archivos y más ceremonia</strong> al principio. A cambio, cuando el equipo crece o cambia un proveedor, el radio de impacto se mantiene pequeño.</p>
+<h2 id="checklist-antes-de-dar-una-feature-por-terminada">Checklist antes de dar una feature por terminada</h2>
+<ul><li><input type="checkbox" disabled> El dominio no importa <code>flutter/material.dart</code></li><li><input type="checkbox" disabled> Existe un puerto por cada dependencia externa</li><li><input type="checkbox" disabled> El caso de uso tiene al menos un test con fakes</li><li><input type="checkbox" disabled> El BLoC no llama a ningún SDK directamente</li><li><input type="checkbox" disabled> Los adaptadores se pueden sustituir por fakes en tests</li></ul>
+<h2 id="cierre">Cierre</h2>
+<p>La arquitectura no es un dibujo bonito para la documentación: es lo que hace que un cambio en el terminal no te obligue a tocar la lógica que decide cuánto se cobra. Y en una app con hardware real, eso se agradece cada sprint.</p>
+<p>Si quieres ver cómo aplico lo mismo a la integración con periféricos, lo cuento en <a href="../sunmi-nfc-printer/index.html">el artículo de Sunmi</a> — o escríbeme y lo comento contigo.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Oscar Cid · Senior Mobile Engineer</span>
+    <span class="foot-links">
+      <a href="../../../index.html">Inicio</a>
+      <a href="../index.html">Blog</a>
+      <a href="../feed.xml">RSS</a>
+      <span>Hecho a mano con HTML, CSS y cero frameworks.</span>
+    </span>
+  </div>
+</footer>
+
+<script src="../../../assets/blog.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Oscar Cid — Blog (ES)</title>
+    <link>https://oscarcidcoder.github.io/know-me/blog/es/</link>
+    <atom:link href="https://oscarcidcoder.github.io/know-me/blog/es/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Artículos sobre arquitectura móvil, hardware, IA en el SDLC y lo que aprendo construyendo producto.</description>
+    <language>es</language>
+    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>NFC y impresora térmica en terminales Sunmi: lecciones aprendidas</title>
+      <link>https://oscarcidcoder.github.io/know-me/blog/es/sunmi-nfc-printer/</link>
+      <guid isPermaLink="true">https://oscarcidcoder.github.io/know-me/blog/es/sunmi-nfc-printer/</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Notas de trinchera integrando un módulo NFC y una impresora Bluetooth en una app Flutter para terminales de punto de venta.</description>
+      <category>android</category>
+      <category>nfc</category>
+      <category>flutter</category>
+      <category>hardware</category>
+    </item>
+    <item>
+      <title>Desarrollo asistido por IA: mi SDLC en 2026</title>
+      <link>https://oscarcidcoder.github.io/know-me/blog/es/ai-assisted-development/</link>
+      <guid isPermaLink="true">https://oscarcidcoder.github.io/know-me/blog/es/ai-assisted-development/</guid>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+      <description>Cómo uso agentes y asistentes de IA sin perder el control: dónde aportan, dónde estorban y qué reviso siempre a mano.</description>
+      <category>ia</category>
+      <category>productividad</category>
+      <category>calidad</category>
+    </item>
+    <item>
+      <title>Arquitectura hexagonal en Flutter con BLoC</title>
+      <link>https://oscarcidcoder.github.io/know-me/blog/es/hexagonal-flutter-bloc/</link>
+      <guid isPermaLink="true">https://oscarcidcoder.github.io/know-me/blog/es/hexagonal-flutter-bloc/</guid>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 GMT</pubDate>
+      <description>Cómo separo dominio, casos de uso e infraestructura en una app Flutter de punto de venta sin pelear con el framework.</description>
+      <category>flutter</category>
+      <category>arquitectura</category>
+      <category>bloc</category>
+    </item>
+  </channel>
+</rss>

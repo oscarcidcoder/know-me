@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFC y impresora térmica en terminales Sunmi: lecciones aprendidas — Oscar Cid</title>
+<meta name="description" content="Notas de trinchera integrando un módulo NFC y una impresora Bluetooth en una app Flutter para terminales de punto de venta.">
+<meta name="author" content="Oscar Cid">
+<meta name="theme-color" content="#0b2239">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oscar Cid">
+<meta property="og:title" content="NFC y impresora térmica en terminales Sunmi: lecciones aprendidas — Oscar Cid">
+<meta property="og:description" content="Notas de trinchera integrando un módulo NFC y una impresora Bluetooth en una app Flutter para terminales de punto de venta.">
+<meta property="og:url" content="https://oscarcidcoder.github.io/know-me/blog/es/sunmi-nfc-printer/">
+<link rel="canonical" href="https://oscarcidcoder.github.io/know-me/blog/es/sunmi-nfc-printer/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7c86'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EOC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="alternate" type="application/rss+xml" title="Oscar Cid — Blog (ES)" href="../feed.xml">
+<script>
+  // set theme before paint (no flash of wrong theme)
+  (function () {
+    document.documentElement.classList.add('js');
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || 'dark';
+  })();
+</script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"NFC y impresora térmica en terminales Sunmi: lecciones aprendidas","description":"Notas de trinchera integrando un módulo NFC y una impresora Bluetooth en una app Flutter para terminales de punto de venta.","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"es-ES","author":{"@type":"Person","name":"Oscar Cid","url":"https://oscarcidcoder.github.io/know-me/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://oscarcidcoder.github.io/know-me/blog/es/sunmi-nfc-printer/"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">Saltar al contenido</a>
+
+<nav class="nav" id="nav" aria-label="Navegación principal">
+  <div class="wrap nav-in">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-mark" aria-hidden="true">OC</span>
+      <span>Oscar Cid<small>Senior Mobile Engineer</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="../../../index.html#perfil">Perfil</a>
+      <a href="../../../index.html#experiencia">Experiencia</a>
+      <a href="../../../index.html#stack">Stack</a>
+      <a href="../../../index.html#formacion">Formación</a>
+      <a href="../index.html" aria-current="page">Blog</a>
+      <a href="../../../index.html#contacto">Contacto</a>
+    </div>
+    <a class="lang-switch" href="../../index.html" data-lang-nav="en" aria-label="Switch to English">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>EN</span>
+    </a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle theme">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="content">
+  <article class="post-wrap">
+    <header class="post-head">
+      <a class="post-back" href="../index.html">← Volver al blog</a>
+      <p class="eyebrow">Blog</p>
+      <h1 class="post-title">NFC y impresora térmica en terminales Sunmi: lecciones aprendidas</h1>
+      <div class="post-meta">
+        <time datetime="2026-12-05">5 dic 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>2 min de lectura</span>
+        <span class="dot" aria-hidden="true"></span><span class="tags" style="border:0;padding:0;margin:0"><span class="tag">android</span><span class="tag">nfc</span><span class="tag">flutter</span><span class="tag">hardware</span></span>
+      </div>
+      <nav class="toc" aria-label="En esta página">
+        <p class="toc-title">En esta página</p>
+        <ol><li><a href="#el-contexto">El contexto</a></li><li><a href="#que-aprendi-con-nfc">Qué aprendí con NFC</a></li><li><a href="#que-aprendi-con-la-impresora">Qué aprendí con la impresora</a></li><li><a href="#recomendaciones">Recomendaciones</a></li><li><a href="#conclusion">Conclusión</a></li></ol>
+      </nav>
+    </header>
+
+    <div class="prose">
+<p>El mundo del punto de venta tiene una particularidad: el móvil no es un teléfono, es una caja registradora con pantalla táctil. En ese contexto, integrar hardware no es un detalle, es el producto.</p>
+<h2 id="el-contexto">El contexto</h2>
+<p>La app está escrita en <strong>Flutter</strong> sobre Android, corre en terminales <strong>Sunmi</strong> y necesita dos capacidades críticas:</p>
+<ol><li>Leer tarjetas o etiquetas por <strong>NFC</strong>.</li><li>Imprimir el comprobante en la <strong>impresora térmica</strong> integrada o por Bluetooth.</li></ol>
+<p>Ninguna de las dos es difícil por separado. La dificultad aparece cuando tienen que convivir, sobrevivir a los cambios de configuración y no bloquear la UI.</p>
+<h2 id="que-aprendi-con-nfc">Qué aprendí con NFC</h2>
+<ul><li>El módulo NFC del terminal no se comporta como el de un móvil estándar: hay que verificar el estado del lector antes de cada lectura.</li><li>Las lecturas pueden llegar duplicadas; conviene <strong>debounce</strong> por identificador.</li><li>Implementé una <strong>librería propia de integración</strong> para el módulo NFC del Sunmi P3H y la aislé detrás de un puerto.</li></ul>
+<pre data-lang="kotlin"><code class="language-kotlin"><span class="tok-com">// Wrapper mínimo del módulo NFC del terminal</span>
+<span class="tok-kw">class</span> <span class="tok-fn">NfcReader</span>(<span class="tok-kw">private</span> <span class="tok-kw">val</span> module: <span class="tok-type">NfcModule</span>) {
+    <span class="tok-kw">fun</span> <span class="tok-fn">start</span>(onCard: (<span class="tok-type">CardData</span>) -&gt; <span class="tok-type">Unit</span>) {
+        module.onCardDetected = { raw -&gt;
+            <span class="tok-fn">onCard</span>(<span class="tok-type">CardData</span>.<span class="tok-fn">from</span>(raw).<span class="tok-fn">debounced</span>())
+        }
+        module.<span class="tok-fn">enable</span>()
+    }
+
+    <span class="tok-kw">fun</span> <span class="tok-fn">stop</span>() = module.<span class="tok-fn">disable</span>()
+}</code></pre>
+<h2 id="que-aprendi-con-la-impresora">Qué aprendí con la impresora</h2>
+<p>La impresora térmica es más puñetera de lo que parece:</p>
+<ul><li>El buffer tiene límite: hay que partir el texto por trozos.</li><li>Las interrupciones Bluetooth desconectan el lector; hay que <strong>reconectar con reintentos</strong>.</li><li>El formato importa: ancho de papel, alineación y avance final.</li></ul>
+<p>Un patrón que me salvó:</p>
+<pre><code>print(receipt) → chunk text → send → feed(3) → verify status</code></pre>
+<p>Y por encima, un <code>ReceiptPrinter</code> que el BLoC conoce solo como interfaz (como contaba en <a href="../hexagonal-flutter-bloc/index.html">el artículo de arquitectura hexagonal</a>).</p>
+<h2 id="recomendaciones">Recomendaciones</h2>
+<ol><li>Aísla siempre el hardware detrás de un <strong>puerto</strong> del dominio.</li><li>Escribe <strong>fakes</strong> para tests y deja el hardware para integración manual.</li><li>Registra cada fallo de periférico con contexto (terminal, versión, firmware).</li><li>Prueba en el terminal real, no solo en emulador. <em>Siempre</em>.</li></ol>
+<blockquote><p>Si una feature depende del hardware, la duración de la prueba manual es parte del coste real.</p></blockquote>
+<h2 id="conclusion">Conclusión</h2>
+<p>Integrar hardware en un POS es un ejercicio de paciencia y de límites claros en el código. Lo que aparece en producción casi nunca es un fallo de la lógica de negocio: es un periférico que se desconectó, un buffer que se llenó o un firmware que cambió. Aislar esas piezas es lo que permite dormir tranquilo.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Oscar Cid · Senior Mobile Engineer</span>
+    <span class="foot-links">
+      <a href="../../../index.html">Inicio</a>
+      <a href="../index.html">Blog</a>
+      <a href="../feed.xml">RSS</a>
+      <span>Hecho a mano con HTML, CSS y cero frameworks.</span>
+    </span>
+  </div>
+</footer>
+
+<script src="../../../assets/blog.js" defer></script>
+</body>
+</html>
