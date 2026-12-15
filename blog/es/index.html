@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas de un ingeniero móvil — Oscar Cid</title>
+<meta name="description" content="Artículos sobre arquitectura móvil, hardware, IA en el SDLC y lo que aprendo construyendo producto.">
+<meta name="author" content="Oscar Cid">
+<meta name="theme-color" content="#0b2239">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oscar Cid">
+<meta property="og:title" content="Notas de un ingeniero móvil — Oscar Cid">
+<meta property="og:description" content="Artículos sobre arquitectura móvil, hardware, IA en el SDLC y lo que aprendo construyendo producto.">
+<meta property="og:url" content="https://oscarcidcoder.github.io/know-me/blog/es/">
+<link rel="canonical" href="https://oscarcidcoder.github.io/know-me/blog/es/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7c86'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EOC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="alternate" type="application/rss+xml" title="Oscar Cid — Blog (ES)" href="feed.xml">
+<script>
+  // set theme before paint (no flash of wrong theme)
+  (function () {
+    document.documentElement.classList.add('js');
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || 'dark';
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/blog.css">
+
+</head>
+<body>
+<a class="skip" href="#content">Saltar al contenido</a>
+
+<nav class="nav" id="nav" aria-label="Navegación principal">
+  <div class="wrap nav-in">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">OC</span>
+      <span>Oscar Cid<small>Senior Mobile Engineer</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="../../index.html#perfil">Perfil</a>
+      <a href="../../index.html#experiencia">Experiencia</a>
+      <a href="../../index.html#stack">Stack</a>
+      <a href="../../index.html#formacion">Formación</a>
+      <a href="index.html" aria-current="page">Blog</a>
+      <a href="../../index.html#contacto">Contacto</a>
+    </div>
+    <a class="lang-switch" href="../index.html" data-lang-nav="en" aria-label="Switch to English">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>EN</span>
+    </a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle theme">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="content">
+  <section class="blog-head">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Blog</p>
+        <h1 class="post-title">Notas de un ingeniero móvil</h1>
+        <p>Artículos sobre arquitectura móvil, hardware, IA en el SDLC y lo que aprendo construyendo producto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog-list" aria-label="Blog">
+    <div class="wrap">
+      <div class="post-grid reveal">
+        <a class="post-card" href="sunmi-nfc-printer/index.html">
+          <span class="post-card-meta"><time datetime="2026-12-05">5 dic 2026</time> · <span>2 min de lectura</span></span>
+          <h3>NFC y impresora térmica en terminales Sunmi: lecciones aprendidas</h3>
+          <p>Notas de trinchera integrando un módulo NFC y una impresora Bluetooth en una app Flutter para terminales de punto de venta.</p>
+          <span class="tags"><span class="tag">android</span><span class="tag">nfc</span><span class="tag">flutter</span><span class="tag">hardware</span></span>
+          <span class="post-card-read">Leer artículo</span>
+        </a>
+        <a class="post-card" href="ai-assisted-development/index.html">
+          <span class="post-card-meta"><time datetime="2026-11-28">28 nov 2026</time> · <span>2 min de lectura</span></span>
+          <h3>Desarrollo asistido por IA: mi SDLC en 2026</h3>
+          <p>Cómo uso agentes y asistentes de IA sin perder el control: dónde aportan, dónde estorban y qué reviso siempre a mano.</p>
+          <span class="tags"><span class="tag">ia</span><span class="tag">productividad</span><span class="tag">calidad</span></span>
+          <span class="post-card-read">Leer artículo</span>
+        </a>
+        <a class="post-card" href="hexagonal-flutter-bloc/index.html">
+          <span class="post-card-meta"><time datetime="2026-11-10">10 nov 2026</time> · <span>2 min de lectura</span></span>
+          <h3>Arquitectura hexagonal en Flutter con BLoC</h3>
+          <p>Cómo separo dominio, casos de uso e infraestructura en una app Flutter de punto de venta sin pelear con el framework.</p>
+          <span class="tags"><span class="tag">flutter</span><span class="tag">arquitectura</span><span class="tag">bloc</span></span>
+          <span class="post-card-read">Leer artículo</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Oscar Cid · Senior Mobile Engineer</span>
+    <span class="foot-links">
+      <a href="../../index.html">Inicio</a>
+      <a href="index.html">Blog</a>
+      <a href="feed.xml">RSS</a>
+      <span>Hecho a mano con HTML, CSS y cero frameworks.</span>
+    </span>
+  </div>
+</footer>
+
+<script src="../../assets/blog.js" defer></script>
+</body>
+</html>

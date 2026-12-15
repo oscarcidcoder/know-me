@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "sunmi-nfc-printer",
+    "lang": "es",
+    "title": "NFC y impresora térmica en terminales Sunmi: lecciones aprendidas",
+    "summary": "Notas de trinchera integrando un módulo NFC y una impresora Bluetooth en una app Flutter para terminales de punto de venta.",
+    "date": "2026-12-05",
+    "tags": [
+      "android",
+      "nfc",
+      "flutter",
+      "hardware"
+    ],
+    "minutes": 2,
+    "path": "blog/es/sunmi-nfc-printer/index.html",
+    "url": "https://oscarcidcoder.github.io/know-me/blog/es/sunmi-nfc-printer/"
+  },
+  {
+    "slug": "ai-assisted-development",
+    "lang": "en",
+    "title": "AI-assisted development: my 2026 SDLC",
+    "summary": "How I use agents and AI assistants without losing control: where they help, where they get in the way, and what I always review by hand.",
+    "date": "2026-11-28",
+    "tags": [
+      "ai",
+      "productivity",
+      "quality"
+    ],
+    "minutes": 1,
+    "path": "blog/ai-assisted-development/index.html",
+    "url": "https://oscarcidcoder.github.io/know-me/blog/ai-assisted-development/"
+  },
+  {
+    "slug": "ai-assisted-development",
+    "lang": "es",
+    "title": "Desarrollo asistido por IA: mi SDLC en 2026",
+    "summary": "Cómo uso agentes y asistentes de IA sin perder el control: dónde aportan, dónde estorban y qué reviso siempre a mano.",
+    "date": "2026-11-28",
+    "tags": [
+      "ia",
+      "productividad",
+      "calidad"
+    ],
+    "minutes": 2,
+    "path": "blog/es/ai-assisted-development/index.html",
+    "url": "https://oscarcidcoder.github.io/know-me/blog/es/ai-assisted-development/"
+  },
+  {
+    "slug": "hexagonal-flutter-bloc",
+    "lang": "en",
+    "title": "Hexagonal architecture in Flutter with BLoC",
+    "summary": "How I separate domain, use cases and infrastructure in a Flutter point-of-sale app without fighting the framework.",
+    "date": "2026-11-10",
+    "tags": [
+      "flutter",
+      "architecture",
+      "bloc"
+    ],
+    "minutes": 2,
+    "path": "blog/hexagonal-flutter-bloc/index.html",
+    "url": "https://oscarcidcoder.github.io/know-me/blog/hexagonal-flutter-bloc/"
+  },
+  {
+    "slug": "hexagonal-flutter-bloc",
+    "lang": "es",
+    "title": "Arquitectura hexagonal en Flutter con BLoC",
+    "summary": "Cómo separo dominio, casos de uso e infraestructura en una app Flutter de punto de venta sin pelear con el framework.",
+    "date": "2026-11-10",
+    "tags": [
+      "flutter",
+      "arquitectura",
+      "bloc"
+    ],
+    "minutes": 2,
+    "path": "blog/es/hexagonal-flutter-bloc/index.html",
+    "url": "https://oscarcidcoder.github.io/know-me/blog/es/hexagonal-flutter-bloc/"
+  }
+]

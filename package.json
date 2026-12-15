@@ -1,0 +1,10 @@
+{
+  "name": "know-me",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal site and blog for Oscar Cid — static HTML, zero runtime dependencies.",
+  "scripts": {
+    "build:blog": "node tools/build-blog.mjs",
+    "preview": "python3 -m http.server 8080"
+  }
+}

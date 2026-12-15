@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes from a mobile engineer — Oscar Cid</title>
+<meta name="description" content="Articles on mobile architecture, hardware, AI in the SDLC and what I learn building product.">
+<meta name="author" content="Oscar Cid">
+<meta name="theme-color" content="#0b2239">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oscar Cid">
+<meta property="og:title" content="Notes from a mobile engineer — Oscar Cid">
+<meta property="og:description" content="Articles on mobile architecture, hardware, AI in the SDLC and what I learn building product.">
+<meta property="og:url" content="https://oscarcidcoder.github.io/know-me/blog/">
+<link rel="canonical" href="https://oscarcidcoder.github.io/know-me/blog/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7c86'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EOC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="alternate" type="application/rss+xml" title="Oscar Cid — Blog" href="feed.xml">
+<script>
+  // set theme before paint (no flash of wrong theme)
+  (function () {
+    document.documentElement.classList.add('js');
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || 'dark';
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/blog.css">
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<nav class="nav" id="nav" aria-label="Main navigation">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">OC</span>
+      <span>Oscar Cid<small>Senior Mobile Engineer</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#perfil">Profile</a>
+      <a href="../index.html#experiencia">Experience</a>
+      <a href="../index.html#stack">Stack</a>
+      <a href="../index.html#formacion">Education</a>
+      <a href="index.html" aria-current="page">Blog</a>
+      <a href="../index.html#contacto">Contact</a>
+    </div>
+    <a class="lang-switch" href="es/index.html" data-lang-nav="es" aria-label="Cambiar a español">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>ES</span>
+    </a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle theme">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="content">
+  <section class="blog-head">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Blog</p>
+        <h1 class="post-title">Notes from a mobile engineer</h1>
+        <p>Articles on mobile architecture, hardware, AI in the SDLC and what I learn building product.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog-list" aria-label="Blog">
+    <div class="wrap">
+      <div class="post-grid reveal">
+        <a class="post-card" href="ai-assisted-development/index.html">
+          <span class="post-card-meta"><time datetime="2026-11-28">28 Nov 2026</time> · <span>1 min read</span></span>
+          <h3>AI-assisted development: my 2026 SDLC</h3>
+          <p>How I use agents and AI assistants without losing control: where they help, where they get in the way, and what I always review by hand.</p>
+          <span class="tags"><span class="tag">ai</span><span class="tag">productivity</span><span class="tag">quality</span></span>
+          <span class="post-card-read">Read article</span>
+        </a>
+        <a class="post-card" href="hexagonal-flutter-bloc/index.html">
+          <span class="post-card-meta"><time datetime="2026-11-10">10 Nov 2026</time> · <span>2 min read</span></span>
+          <h3>Hexagonal architecture in Flutter with BLoC</h3>
+          <p>How I separate domain, use cases and infrastructure in a Flutter point-of-sale app without fighting the framework.</p>
+          <span class="tags"><span class="tag">flutter</span><span class="tag">architecture</span><span class="tag">bloc</span></span>
+          <span class="post-card-read">Read article</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Oscar Cid · Senior Mobile Engineer</span>
+    <span class="foot-links">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Blog</a>
+      <a href="feed.xml">RSS</a>
+      <span>Handcrafted with HTML, CSS and zero frameworks.</span>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/blog.js" defer></script>
+</body>
+</html>
